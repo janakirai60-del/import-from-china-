@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | Import From China</title>
+    <meta name="description" content="Create your Import From China account to start importing from China to Nepal." />
+    <meta name="theme-color" content="#0694a1" />
+    <link rel="icon" type="image/png" href="/images/mine.png" />
+    <link rel="apple-touch-icon" href="/images/mine.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/variables.css" />
+    <link rel="stylesheet" href="../css/typography.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-container">
+        <!-- Brand Side -->
+        <div class="auth-brand-side">
+          <div class="auth-brand-logo">
+            <img src="/images/logo-office.jpg" alt="Import From China logo" />
+          </div>
+          <div class="auth-brand-content">
+            <h1>Import<span class="text-gold">From China</span></h1>
+            <p>
+              Join thousands of businesses importing quality products from
+              China to Nepal with door-to-door delivery.
+            </p>
+            <div class="auth-brand-features">
+              <div class="auth-brand-feature">
+                <div class="auth-brand-feature-icon">&#10003;</div>
+                <span>Verified suppliers</span>
+              </div>
+              <div class="auth-brand-feature">
+                <div class="auth-brand-feature-icon">&#128681;</div>
+                <span>Sea, air &amp; rail freight</span>
+              </div>
+              <div class="auth-brand-feature">
+                <div class="auth-brand-feature-icon">&#128219;</div>
+                <span>Customs clearance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Side -->
+        <div class="auth-form-side">
+          <div class="auth-form-wrapper">
+            <div class="auth-form-header">
+              <h2>Create Account</h2>
+              <p>Join us to start sourcing quality products from China.</p>
+              <div class="auth-form-switch">
+                Already have an account?
+                <a href="login.html">Sign in</a>
+              </div>
+            </div>
+
+            <div id="auth-message" class="auth-message" style="display: none;"></div>
+
+            <form id="signup-form" class="auth-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="signup-name">
+                  Full Name <span class="form-label-required">*</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <span class="form-input-icon">&#128100;</span>
+                  <input
+                    type="text"
+                    id="signup-name"
+                    name="full-name"
+                    placeholder="John Doe"
+                    required
+                    autocomplete="name"
+                    minlength="2"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-email">
+                  Email Address <span class="form-label-required">*</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <span class="form-input-icon">&#9993;</span>
+                  <input
+                    type="email"
+                    id="signup-email"
+                    name="email"
+                    placeholder="you@example.com"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-phone">
+                  Phone Number <span class="form-label-required">*</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <div class="country-code-wrapper">
+                    <select class="country-code" name="country-code" id="signup-country-code">
+                      <option value="+977" selected>+977</option>
+                    </select>
+                  </div>
+                  <span class="form-input-icon" style="left: auto; right: 60px; display: none;"></span>
+                  <input
+                    type="tel"
+                    id="signup-phone"
+                    name="phone"
+                    placeholder="98XXXXXXXX"
+                    required
+                    autocomplete="tel"
+                    maxlength="9"
+                    inputmode="numeric"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-password">
+                  Password <span class="form-label-required">*</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <span class="form-input-icon">&#128274;</span>
+                  <input
+                    type="password"
+                    id="signup-password"
+                    name="password"
+                    placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                    required
+                    autocomplete="new-password"
+                    minlength="8"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    id="signup-password-toggle"
+                    aria-label="Show password"
+                  >
+                    &#128065;
+                  </button>
+                </div>
+                <div class="password-strength">
+                  <div class="password-strength-bar" id="password-strength-bar"></div>
+                </div>
+                <div class="password-strength-text" id="password-strength-text">Enter a password</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-confirm-password">
+                  Confirm Password <span class="form-label-required">*</span>
+                </label>
+                <div class="form-input-wrapper">
+                  <span class="form-input-icon">&#128274;</span>
+                  <input
+                    type="password"
+                    id="signup-confirm-password"
+                    name="confirm-password"
+                    placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;"
+                    required
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="password-toggle"
+                    id="signup-confirm-password-toggle"
+                    aria-label="Show password"
+                  >
+                    &#128065;
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group terms-group">
+                <label class="terms-checkbox">
+                  <input type="checkbox" name="terms" required />
+                  I agree to the <a href="#">Terms of Service</a> and
+                  <a href="#">Privacy Policy</a>
+                </label>
+              </div>
+
+              <button type="submit" class="auth-btn">Create Account</button>
+
+              <div class="auth-divider">
+                <span>Or continue with</span>
+              </div>
+
+              <button type="button" class="auth-btn google" id="google-signup">
+                <span class="auth-btn-icon">G</span>
+                Sign up with Google
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        initPasswordToggle('signup-password', 'signup-password-toggle');
+        initPasswordToggle('signup-confirm-password', 'signup-confirm-password-toggle');
+        initPasswordStrength('signup-password', 'password-strength-bar', 'password-strength-text');
+        formatPhoneInput('signup-phone');
+        initAuthForm('signup-form', {
+          messageId: 'auth-message',
+          successMessage: 'Account created successfully! You can now sign in.',
+          redirectOnSuccess: 'login.html',
+        });
+        initGoogleLogin('google-signup');
+      });
+    </script>
+  </body>
+</html>

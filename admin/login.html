@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Import From China</title>
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <style>
+      body {
+        background-color: var(--color-bg-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .login-container {
+        width: 100%;
+        max-width: 420px;
+        padding: var(--space-4);
+      }
+
+      .login-card {
+        background-color: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-xl);
+        padding: var(--space-10);
+      }
+
+      .login-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-8);
+      }
+
+      .login-brand-mark {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--color-navy-700), var(--color-navy-500));
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-accent);
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .login-brand-text {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.375rem;
+        font-weight: 800;
+        color: var(--color-text-primary);
+        letter-spacing: -0.01em;
+      }
+
+      .login-brand-text span {
+        color: var(--color-accent);
+      }
+
+      .login-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        margin-bottom: var(--space-2);
+      }
+
+      .login-subtitle {
+        color: var(--color-text-muted);
+        margin-bottom: var(--space-8);
+        font-size: 0.9375rem;
+      }
+
+      .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+
+      .login-form-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+
+      .login-form-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--color-text-primary);
+      }
+
+      .login-form-control {
+        width: 100%;
+        padding: var(--space-3) var(--space-4);
+        font-size: 0.9375rem;
+        color: var(--color-text-primary);
+        background-color: var(--color-bg-card);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-lg);
+        transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      }
+
+      .login-form-control:focus {
+        border-color: var(--color-accent);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.1);
+      }
+
+      .login-btn {
+        width: 100%;
+        background-color: var(--color-navy-900);
+        color: var(--color-white);
+        border: none;
+        border-radius: var(--radius-lg);
+        padding: var(--space-3) var(--space-4);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition-base);
+        margin-top: var(--space-2);
+      }
+
+      .login-btn:hover {
+        background-color: var(--color-navy-700);
+        transform: translateY(-1px);
+      }
+
+      .login-btn:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .login-divider {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin: var(--space-6) 0;
+      }
+
+      .login-divider-line {
+        flex: 1;
+        height: 1px;
+        background-color: var(--color-border);
+      }
+
+      .login-divider-text {
+        font-size: 0.75rem;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .login-footer {
+        text-align: center;
+        margin-top: var(--space-6);
+        padding-top: var(--space-6);
+        border-top: 1px solid var(--color-border);
+      }
+
+      .login-footer-text {
+        font-size: 0.875rem;
+        color: var(--color-text-muted);
+      }
+
+      .login-footer-link {
+        color: var(--color-accent);
+        font-weight: 600;
+        margin-left: var(--space-2);
+      }
+
+      .login-footer-link:hover {
+        color: var(--color-accent-hover);
+      }
+
+      .login-alert {
+        padding: var(--space-3) var(--space-4);
+        border-radius: var(--radius-md);
+        font-size: 0.875rem;
+        margin-bottom: var(--space-4);
+        display: none;
+      }
+
+      .login-alert-danger {
+        background-color: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.2);
+        color: var(--color-danger);
+      }
+
+      .login-alert-success {
+        background-color: rgba(21, 128, 61, 0.1);
+        border: 1px solid rgba(21, 128, 61, 0.2);
+        color: var(--color-success);
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: var(--space-6);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="login-brand-mark">IFC</div>
+          <div class="login-brand-text">Import<span>From China</span></div>
+        </div>
+
+        <h1 class="login-title">Admin Login</h1>
+        <p class="login-subtitle">Sign in to manage your import business</p>
+
+        <div id="login-alert" class="login-alert login-alert-danger"></div>
+
+        <form id="login-form" class="login-form" novalidate>
+          <div class="login-form-group">
+            <label for="login-email" class="login-form-label">Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              class="login-form-control"
+              placeholder="admin@importfromchina.example"
+              required
+            />
+          </div>
+
+          <div class="login-form-group">
+            <label for="login-password" class="login-form-label">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              class="login-form-control"
+              placeholder="Enter your password"
+              required
+            />
+          </div>
+
+          <button type="submit" id="login-btn" class="login-btn">Sign In</button>
+        </form>
+
+        <div class="login-divider">
+          <div class="login-divider-line"></div>
+          <span class="login-divider-text">Or continue with</span>
+          <div class="login-divider-line"></div>
+        </div>
+
+        <div class="login-footer">
+          <p class="login-footer-text">
+            Don't have an account? <a href="register.html" class="login-footer-link">Register</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="../server/js/utils.js"></script>
+    <script type="module" src="js/api.js"></script>
+    <script>
+      const loginForm = document.getElementById('login-form');
+      const loginBtn = document.getElementById('login-btn');
+      const loginAlert = document.getElementById('login-alert');
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const email = document.getElementById('login-email').value.trim();
+        const password = document.getElementById('login-password').value.trim();
+
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing in...';
+        loginAlert.style.display = 'none';
+
+        try {
+          await api.login(email, password);
+          window.location.href = 'index.html';
+        } catch (error) {
+          loginAlert.textContent = error.message || 'Login failed. Please try again.';
+          loginAlert.style.display = 'block';
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Sign In';
+        }
+      });
+    </script>
+  </body>
+</html>

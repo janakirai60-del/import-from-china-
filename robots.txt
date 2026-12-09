@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://importfromchina.example/sitemap.xml

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IC | Import From China — Premium Header Demo</title>
+    <meta name="description" content="Premium responsive header component for Import From China" />
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/typography.css" />
+    <link rel="stylesheet" href="css/header.css" />
+    <style>
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--color-bg-primary);
+        color: var(--color-text-primary);
+      }
+
+      /* Demo page content to enable scrolling */
+      .hero-demo {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: var(--color-bg-secondary);
+      }
+
+      .hero-demo h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        margin-bottom: var(--space-4);
+      }
+
+      .hero-demo p {
+        color: var(--color-text-secondary);
+        font-size: 1.125rem;
+        max-width: 480px;
+        margin: 0 auto var(--space-8);
+      }
+
+      .section-demo {
+        padding: var(--space-24) 0;
+      }
+
+      .section-demo h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        margin-bottom: var(--space-4);
+      }
+
+      .section-demo p {
+        color: var(--color-text-secondary);
+        max-width: 600px;
+        margin: 0 auto var(--space-8);
+        font-size: 1.125rem;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-accent);
+        margin-top: var(--space-8);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <nav class="navbar container">
+        <a href="#" class="navbar-brand" aria-label="Import From China homepage">
+          <span class="brand-mark">IC</span>
+          <span class="brand-text">Import<span>From China</span></span>
+        </a>
+
+        <button
+          class="navbar-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="navbar-menu" data-nav-menu>
+          <ul class="navbar-list">
+            <li><a href="#home" class="navbar-link active">Home</a></li>
+            <li><a href="#services" class="navbar-link">Services</a></li>
+            <li><a href="#process" class="navbar-link">Import Process</a></li>
+            <li><a href="#about" class="navbar-link">About</a></li>
+            <li><a href="#contact" class="navbar-link">Contact</a></li>
+          </ul>
+
+          <div class="navbar-actions">
+            <a href="#contact" class="btn btn-accent btn-sm">Get a Quote</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <div class="mobile-overlay"></div>
+
+    <!-- Demo page content -->
+    <main>
+      <section id="home" class="hero-demo">
+        <div>
+          <h1>Import From China</h1>
+          <p>Premium sourcing and logistics, delivered with confidence.</p>
+          <a href="#contact" class="btn btn-primary">Get Started</a>
+          <a href="#" class="back-link">&#8592; Back to project</a>
+        </div>
+      </section>
+
+      <section id="services" class="section-demo">
+        <div class="container text-center">
+          <h2>Our Services</h2>
+          <p>
+            Full-service importing from China — sourcing, verification,
+            freight forwarding, customs clearance, and fulfillment.
+          </p>
+        </div>
+      </section>
+
+      <section id="process" class="section-demo bg-light">
+        <div class="container text-center">
+          <h2>Import Process</h2>
+          <p>
+            A transparent four-step journey from inquiry to doorstep delivery.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="section-demo">
+        <div class="container text-center">
+          <h2>About Us</h2>
+          <p>
+            Trusted import partner since 2015. Verified factories, on-time
+            delivery, transparent pricing.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact" class="section-demo bg-light">
+        <div class="container text-center">
+          <h2>Contact Us</h2>
+          <p>
+            Request a free sourcing consultation. Our team responds within one
+            business day.
+          </p>
+          <a href="#" class="btn btn-accent btn-lg">Get a Quote</a>
+        </div>
+      </section>
+    </main>
+
+    <script type="module">
+      import { initHeader } from './js/header.js';
+      initHeader();
+    </script>
+  </body>
+</html>

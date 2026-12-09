@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categories | Import From China Admin</title>
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+          <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand-mark">IFC</div>
+            <div class="sidebar-brand-text">Import<span>From China</span></div>
+          </a>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Main</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="index.html" class="sidebar-menu-link" id="nav-dashboard"><span class="menu-icon">&#128202;</span><span class="sidebar-text">Dashboard</span></a></li>
+              <li class="sidebar-menu-item"><a href="products.html" class="sidebar-menu-link" id="nav-products"><span class="menu-icon">&#128214;</span><span class="sidebar-text">Products</span></a></li>
+              <li class="sidebar-menu-item"><a href="categories.html" class="sidebar-menu-link active" id="nav-categories"><span class="menu-icon">&#128204;</span><span class="sidebar-text">Categories</span></a></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Operations</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="inquiries.html" class="sidebar-menu-link" id="nav-inquiries"><span class="menu-icon">&#128172;</span><span class="sidebar-text">Inquiries</span></a></li>
+              <li class="sidebar-menu-item"><a href="quotations.html" class="sidebar-menu-link" id="nav-quotations"><span class="menu-icon">&#128176;</span><span class="sidebar-text">Quotations</span></a></li>
+              <li class="sidebar-menu-item"><a href="contacts.html" class="sidebar-menu-link" id="nav-contacts"><span class="menu-icon">&#9993;</span><span class="sidebar-text">Contact Messages</span></a></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">System</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="users.html" class="sidebar-menu-link" id="nav-users"><span class="menu-icon">&#128100;</span><span class="sidebar-text">Users</span></a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer"><button class="sidebar-collapse-btn" id="sidebar-collapse-btn">&#9664; Collapse</button></div>
+      </aside>
+
+      <div class="admin-main" id="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button class="admin-sidebar-toggle" id="admin-sidebar-toggle">&#9776;</button>
+            <h1 class="admin-page-title">Categories</h1>
+          </div>
+          <div class="admin-header-right">
+            <div class="admin-user" id="admin-user"><div class="admin-user-avatar" id="admin-user-avatar">AD</div><div class="admin-user-info"><div class="admin-user-name" id="admin-user-name">Admin User</div><div class="admin-user-role" id="admin-user-role">Administrator</div></div></div>
+            <button class="admin-btn-logout" id="admin-btn-logout" title="Logout">&#10005;</button>
+          </div>
+        </header>
+        <main class="admin-content" id="admin-content">
+          <div class="admin-page-header admin-mb-6">
+            <div>
+              <h2 class="admin-page-title">Product Categories</h2>
+              <p class="admin-page-subtitle">Manage product categories for your catalog.</p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-body">
+              <div class="admin-table-wrapper admin-mb-4">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Slug</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="categories-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/admin-ui.js"></script>
+    <script type="module">
+      import { initSidebar, initUserInfo, initLogout, initNavigation, showAlert, renderStatusBadge, showLoading } from './admin-ui.js';
+
+      let categories = [];
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (!api.isAuthenticated()) { window.location.href = 'login.html'; return; }
+        initSidebar(); initUserInfo(); initLogout(); initNavigation();
+        await loadCategories();
+      });
+
+      async function loadCategories() {
+        showLoading(document.getElementById('admin-content'));
+        try {
+          const data = await api.getCategories({ limit: 100 });
+          categories = data.data || [];
+          renderCategories(categories);
+        } catch (e) {
+          showAlert('Failed to load categories: ' + e.message, 'danger');
+        }
+      }
+
+      function renderCategories(list) {
+        const tbody = document.getElementById('categories-table-body');
+        tbody.innerHTML = list.map(c => `
+          <tr>
+            <td><div class="admin-font-semibold">${escapeHtml(c.name)}</div></td>
+            <td><span class="admin-text-muted" style="font-family:monospace;font-size:0.8125rem;">${escapeHtml(c.slug)}</span></td>
+            <td>${renderStatusBadge(c.isActive ? 'active' : 'inactive')}</td>
+            <td><div class="admin-flex admin-gap-2"><button class="admin-btn-icon" title="Edit" onclick="editCategory('${c._id}','${escapeHtml(c.name)}','${escapeHtml(c.description||'')}')" style="color:var(--color-accent);">&#9998;</button><button class="admin-btn-icon" title="Delete" onclick="deleteCategory('${c._id}','${escapeHtml(c.name)}')" style="color:var(--color-danger);">&#10005;</button></div></td>
+          </tr>
+        `).join('');
+      }
+
+      window.editCategory = (id, name, desc) => {
+        const newName = prompt('Enter category name:', name);
+        if (!newName || newName === name) return;
+        const newDesc = prompt('Enter description:', desc || '');
+        (async () => {
+          try {
+            await api.updateCategory(id, { name: newName.trim(), description: newDesc.trim(), isActive: true });
+            showAlert('Category updated', 'success');
+            await loadCategories();
+          } catch (e) { showAlert(e.message || 'Failed to update', 'danger'); }
+        })();
+      };
+
+      window.deleteCategory = async (id, name) => {
+        if (!confirm(`Delete category "${name}"?`)) return;
+        try {
+          await api.deleteCategory(id);
+          showAlert('Category deleted', 'success');
+          await loadCategories();
+        } catch (e) { showAlert(e.message || 'Failed to delete', 'danger'); }
+      };
+
+      function escapeHtml(t){if(!t)return'';const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+    </script>
+  </body>
+</html>

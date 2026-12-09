@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Import From China</title>
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="admin-app">
+      <!-- Sidebar -->
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+          <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand-mark">IFC</div>
+            <div class="sidebar-brand-text">Import<span>From China</span></div>
+          </a>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Main</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="index.html" class="sidebar-menu-link active" id="nav-dashboard">
+                  <span class="menu-icon">&#128202;</span>
+                  <span class="sidebar-text">Dashboard</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="products.html" class="sidebar-menu-link" id="nav-products">
+                  <span class="menu-icon">&#128214;</span>
+                  <span class="sidebar-text">Products</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="categories.html" class="sidebar-menu-link" id="nav-categories">
+                  <span class="menu-icon">&#128204;</span>
+                  <span class="sidebar-text">Categories</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Operations</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="inquiries.html" class="sidebar-menu-link" id="nav-inquiries">
+                  <span class="menu-icon">&#128172;</span>
+                  <span class="sidebar-text">Inquiries</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="quotations.html" class="sidebar-menu-link" id="nav-quotations">
+                  <span class="menu-icon">&#128176;</span>
+                  <span class="sidebar-text">Quotations</span>
+                </a>
+              </li>
+              <li class="sidebar-menu-item">
+                <a href="contacts.html" class="sidebar-menu-link" id="nav-contacts">
+                  <span class="menu-icon">&#9993;</span>
+                  <span class="sidebar-text">Contact Messages</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">System</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item">
+                <a href="users.html" class="sidebar-menu-link" id="nav-users">
+                  <span class="menu-icon">&#128100;</span>
+                  <span class="sidebar-text">Users</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="sidebar-collapse-btn" id="sidebar-collapse-btn">
+            &#9664; Collapse
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="admin-main" id="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button class="admin-sidebar-toggle" id="admin-sidebar-toggle">
+              &#9776;
+            </button>
+            <h1 class="admin-page-title" id="page-title">Dashboard</h1>
+          </div>
+
+          <div class="admin-header-right">
+            <div class="admin-user" id="admin-user">
+              <div class="admin-user-avatar" id="admin-user-avatar">AD</div>
+              <div class="admin-user-info">
+                <div class="admin-user-name" id="admin-user-name">Admin User</div>
+                <div class="admin-user-role" id="admin-user-role">Administrator</div>
+              </div>
+            </div>
+            <button class="admin-btn-logout" id="admin-btn-logout" title="Logout">
+              &#10005;
+            </button>
+          </div>
+        </header>
+
+        <!-- Content -->
+        <main class="admin-content" id="admin-content">
+          <!-- Page content injected by JS -->
+        </main>
+      </div>
+    </div>
+
+    <!-- Backdrop for mobile sidebar -->
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/admin-ui.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+    <script>
+      // Initialize app
+      document.addEventListener('DOMContentLoaded', async () => {
+        // Check auth
+        if (!api.isAuthenticated()) {
+          window.location.href = 'login.html';
+          return;
+        }
+
+        // Setup UI
+        initSidebar();
+        initUserInfo();
+        initLogout();
+        initNavigation();
+
+        // Load dashboard
+        await loadDashboard();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Messages | Import From China Admin</title>
+    <meta name="theme-color" content="#0a192f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="admin-sidebar">
+        <div class="sidebar-brand">
+          <a href="index.html" class="sidebar-brand-link">
+            <div class="sidebar-brand-mark">IFC</div>
+            <div class="sidebar-brand-text">Import<span>From China</span></div>
+          </a>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Main</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="index.html" class="sidebar-menu-link" id="nav-dashboard"><span class="menu-icon">&#128202;</span><span class="sidebar-text">Dashboard</span></a></li>
+              <li class="sidebar-menu-item"><a href="products.html" class="sidebar-menu-link" id="nav-products"><span class="menu-icon">&#128214;</span><span class="sidebar-text">Products</span></a></li>
+              <li class="sidebar-menu-item"><a href="categories.html" class="sidebar-menu-link" id="nav-categories"><span class="menu-icon">&#128204;</span><span class="sidebar-text">Categories</span></a></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Operations</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="inquiries.html" class="sidebar-menu-link" id="nav-inquiries"><span class="menu-icon">&#128172;</span><span class="sidebar-text">Inquiries</span></a></li>
+              <li class="sidebar-menu-item"><a href="quotations.html" class="sidebar-menu-link" id="nav-quotations"><span class="menu-icon">&#128176;</span><span class="sidebar-text">Quotations</span></a></li>
+              <li class="sidebar-menu-item"><a href="contacts.html" class="sidebar-menu-link active" id="nav-contacts"><span class="menu-icon">&#9993;</span><span class="sidebar-text">Contact Messages</span></a></li>
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">System</div>
+            <ul class="sidebar-menu">
+              <li class="sidebar-menu-item"><a href="users.html" class="sidebar-menu-link" id="nav-users"><span class="menu-icon">&#128100;</span><span class="sidebar-text">Users</span></a></li>
+            </ul>
+          </div>
+        </nav>
+        <div class="sidebar-footer"><button class="sidebar-collapse-btn" id="sidebar-collapse-btn">&#9664; Collapse</button></div>
+      </aside>
+
+      <div class="admin-main" id="admin-main">
+        <header class="admin-header">
+          <div class="admin-header-left">
+            <button class="admin-sidebar-toggle" id="admin-sidebar-toggle">&#9776;</button>
+            <h1 class="admin-page-title">Contact Messages</h1>
+          </div>
+          <div class="admin-header-right">
+            <div class="admin-user" id="admin-user"><div class="admin-user-avatar" id="admin-user-avatar">AD</div><div class="admin-user-info"><div class="admin-user-name" id="admin-user-name">Admin User</div><div class="admin-user-role" id="admin-user-role">Administrator</div></div></div>
+            <button class="admin-btn-logout" id="admin-btn-logout" title="Logout">&#10005;</button>
+          </div>
+        </header>
+        <main class="admin-content" id="admin-content">
+          <div class="admin-page-header admin-mb-6">
+            <div>
+              <h2 class="admin-page-title">Contact Messages</h2>
+              <p class="admin-page-subtitle">View and manage website contact form submissions.</p>
+            </div>
+          </div>
+          <div class="admin-card">
+            <div class="admin-card-body">
+              <div class="admin-table-wrapper admin-mb-4">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Subject</th>
+                      <th>Message</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="contacts-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <script type="module" src="js/api.js"></script>
+    <script type="module" src="js/admin-ui.js"></script>
+    <script type="module">
+      import { initSidebar, initUserInfo, initLogout, initNavigation, showAlert, formatDate, renderStatusBadge, showLoading } from './admin-ui.js';
+
+      let contacts = [];
+
+      document.addEventListener('DOMContentLoaded', async () => {
+        if (!api.isAuthenticated()) { window.location.href = 'login.html'; return; }
+        initSidebar(); initUserInfo(); initLogout(); initNavigation();
+        await loadContacts();
+      });
+
+      async function loadContacts() {
+        showLoading(document.getElementById('admin-content'));
+        try {
+          const data = await api.getContacts({ limit: 50 });
+          contacts = data.data || [];
+          renderContacts(contacts);
+        } catch (e) {
+          showAlert('Failed to load contacts: ' + e.message, 'danger');
+        }
+      }
+
+      function renderContacts(list) {
+        const tbody = document.getElementById('contacts-table-body');
+        tbody.innerHTML = list.map(c => `
+          <tr>
+            <td>${escapeHtml(c.name)}</td>
+            <td>${escapeHtml(c.email)}</td>
+            <td><div style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:0.875rem;">${escapeHtml(c.subject)}</div></td>
+            <td><div style="max-width:250px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-muted);font-size:0.875rem;">${escapeHtml(c.message || '-')}</div></td>
+            <td>${renderStatusBadge(c.status)}</td>
+            <td>${formatDate(c.createdAt)}</td>
+            <td><div class="admin-flex admin-gap-2"><button class="admin-btn-icon" title="View" onclick="viewContact('${c._id}')" style="color:var(--color-accent);">&#128065;</button><button class="admin-btn-icon" title="Delete" onclick="deleteContact('${c._id}')" style="color:var(--color-danger);">&#10005;</button></div></td>
+          </tr>
+        `).join('');
+      }
+
+      window.viewContact = async (id) => {
+        try {
+          const c = await api.getContact(id);
+          alert(`Contact from ${c.name} (${c.email})\n\nSubject: ${c.subject}\n\nMessage: ${c.message}\n\nStatus: ${c.status}`);
+        } catch (e) { showAlert(e.message || 'Failed to load contact', 'danger'); }
+      };
+
+      window.deleteContact = async (id) => {
+        if (!confirm('Delete this contact message?')) return;
+        try {
+          await api.deleteContact(id);
+          showAlert('Contact deleted', 'success');
+          await loadContacts();
+        } catch (e) { showAlert(e.message || 'Failed to delete', 'danger'); }
+      };
+
+      function escapeHtml(t){if(!t)return'';const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+    </script>
+  </body>
+</html>
